@@ -5,13 +5,11 @@ IMAGE_NAME="bca-digital/credit-simulator"
 IMAGE_TAG="latest"
 CONTAINER_NAME="credit-simulator"
 
-# Check if Docker is running
 if ! docker info > /dev/null 2>&1; then
     echo "Error: Docker is not running. Please start Docker first."
     exit 1
 fi
 
-# Build the Docker image
 echo "Building Docker image: ${IMAGE_NAME}:${IMAGE_TAG}"
 docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" .
 

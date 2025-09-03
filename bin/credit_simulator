@@ -1,0 +1,16 @@
+#!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+JAR_FILE="$SCRIPT_DIR/credit_simulator.jar"
+
+if ! command -v java &> /dev/null; then
+    echo "Error: Java is not installed or not in PATH"
+    echo "Please install Java 21 or later to run this application"
+    exit 1
+fi
+
+if [ ! -f "$JAR_FILE" ]; then
+    echo "Error: credit_simulator.jar not found in $SCRIPT_DIR"
+    exit 1
+fi
+
+exec java -jar "$JAR_FILE" "$@"

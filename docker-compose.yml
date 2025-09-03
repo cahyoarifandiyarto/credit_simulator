@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  credit-simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bca-digital/credit-simulator:latest
+    container_name: credit-simulator
+    restart: unless-stopped
+    
+    # Interactive mode for console application
+    stdin_open: true
+    tty: true
+    
+    # Environment variables
+    environment:
+      - JAVA_OPTS=-Xms64m -Xmx128m
+    
+    # Optional: Mount volume for persistent data
+    # volumes:
+    #   - ./data:/app/data
+    
+    # Optional: Network configuration
+    # networks:
+    #   - app-network
+
+# Optional: Custom network
+# networks:
+#   app-network:
+#     driver: bridge

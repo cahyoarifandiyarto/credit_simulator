@@ -1,0 +1,13 @@
+# Ignore unnecessary files for Docker build
+target/
+src/
+.idea/
+*.iml
+.git/
+.gitignore
+README.md
+pom.xml
+
+# Keep only the essential files
+!bin/credit_simulator.jar
+!Dockerfile

@@ -14,6 +14,9 @@ public class SimpleTestRunner {
         runCurrencyFormatterTests();
         runLoanCalculatorTests();
         runVehicleModelTests();
+        runJsonParserTests();
+        runApiServiceTests();
+        runMainControllerTests();
         
         printTestResults();
     }
@@ -32,6 +35,33 @@ public class SimpleTestRunner {
     
     private static void runVehicleModelTests() {
         new VehicleModelTest().runTests();
+    }
+    
+    private static void runJsonParserTests() {
+        try {
+            new JsonParserTest().runTests();
+        } catch (Exception e) {
+            System.out.println("Error running JsonParserTest: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+    private static void runApiServiceTests() {
+        try {
+            new ApiServiceTest().runTests();
+        } catch (Exception e) {
+            System.out.println("Error running ApiServiceTest: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+    private static void runMainControllerTests() {
+        try {
+            new MainControllerTest().runTests();
+        } catch (Exception e) {
+            System.out.println("Error running MainControllerTest: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
     
     private static void printTestResults() {

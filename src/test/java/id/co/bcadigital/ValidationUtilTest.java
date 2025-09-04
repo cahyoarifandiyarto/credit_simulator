@@ -71,7 +71,7 @@ public class ValidationUtilTest {
     }
     
     private void testDownPaymentValidation() {
-        long loanAmount = 100000000L; // 100 million
+        long loanAmount = 100000000L;
         
         SimpleTestRunner.assertTrue("Valid down payment for new vehicle", 
             ValidationUtil.isValidDownPayment(35000000L, loanAmount, VehicleCondition.BARU));

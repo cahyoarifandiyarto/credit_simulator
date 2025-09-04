@@ -18,20 +18,31 @@ public class ConsoleView {
         System.out.println("===== MENU =====");
         System.out.println("1. Simulasi kredit kendaraan");
         System.out.println("2. Daftar sheet");
-        System.out.println("3. Keluar");
+        System.out.println("3. Muat yang sudah ada");
+        System.out.println("4. Keluar");
         System.out.print("Pilih menu: ");
-        String line = scanner.nextLine();
+        if (!scanner.hasNextLine()) {
+            return -1;
+        }
+        String line = getNextLine();
         
-        if (ValidationUtil.isValidMenuSelection(line, 1, 3)) {
+        if (ValidationUtil.isValidMenuSelection(line, 1, 4)) {
             return Integer.parseInt(line);
         }
         return -1;
     }
 
+    private String getNextLine() {
+        if (!scanner.hasNextLine()) {
+            throw new IllegalStateException("No more input available");
+        }
+        return scanner.nextLine();
+    }
+
     public VehicleType promptVehicleType() {
         while (true) {
             System.out.print("1. Jenis kendaraan (motor / mobil): ");
-            VehicleType vehicleType = VehicleType.fromString(scanner.nextLine());
+            VehicleType vehicleType = VehicleType.fromString(getNextLine());
             if (vehicleType != null) return vehicleType;
             System.out.println("Jenis kendaraan tidak ditemukan. Coba lagi.");
         }
@@ -40,7 +51,7 @@ public class ConsoleView {
     public VehicleCondition promptVehicleCondition() {
         while (true) {
             System.out.print("2. Kondisi kendaraan (bekas / baru): ");
-            VehicleCondition vehicleCondition = VehicleCondition.fromString(scanner.nextLine());
+            VehicleCondition vehicleCondition = VehicleCondition.fromString(getNextLine());
             if (vehicleCondition != null) return vehicleCondition;
             System.out.println("Kondisi kendaraan tidak ditemukan. Coba lagi.");
         }
@@ -49,7 +60,7 @@ public class ConsoleView {
     public int promptVehicleYears(VehicleCondition vehicleCondition) {
         while (true) {
             System.out.print("3. Tahun kendaraan: ");
-            String vehicleYearsStr = scanner.nextLine();
+            String vehicleYearsStr = getNextLine();
             
             if (!ValidationUtil.isValidVehicleYear(vehicleYearsStr)) {
                 System.out.println("Input tidak valid. Masukkan 4 digit numerik, contoh: 2025.");
@@ -68,7 +79,7 @@ public class ConsoleView {
     public long promptLoanAmount() {
         while (true) {
             System.out.print("4. Jumlah pinjaman: ");
-            String loanAmountStr = scanner.nextLine();
+            String loanAmountStr = getNextLine();
             
             if (!ValidationUtil.isValidLoanAmount(loanAmountStr)) {
                 System.out.println("Jumlah pinjaman tidak valid. Masukkan angka antara 1 - 999,999,999.");
@@ -82,7 +93,7 @@ public class ConsoleView {
     public int promptTenorYears() {
         while (true) {
             System.out.print("5. Tenor pinjaman (tahun): ");
-            String tenorYearsStr = scanner.nextLine();
+            String tenorYearsStr = getNextLine();
             
             if (!ValidationUtil.isValidTenorYears(tenorYearsStr)) {
                 System.out.println("Tenor pinjaman tidak valid. Masukkan angka antara 1-6 tahun.");
@@ -99,7 +110,7 @@ public class ConsoleView {
         
         while (true) {
             System.out.print("6. Jumlah uang muka: ");
-            String downPaymentAmountStr = scanner.nextLine();
+            String downPaymentAmountStr = getNextLine();
             
             try {
                 long downPaymentAmount = Long.parseLong(downPaymentAmountStr);
